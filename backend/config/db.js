@@ -1,16 +1,26 @@
-const { Pool } = require('pg');
+﻿const { Pool } = require('pg');
 const path = require('path');
+
 require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
 
+const isNeon = Boolean(process.env.DATABASE_URL);
+
 const pool = new Pool({
-  host: process.env.DB_HOST || '127.0.0.1',
-  port: parseInt(process.env.DB_PORT, 10) || 5432,
-  database: process.env.DB_NAME || 'hostelos',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || '',
-  max: 15,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 5000
+  ...(isNeon
+    ? {
+        connectionString: process.env.DATABASE_URL,
+        ssl: { rejectUnauthorized: false }
+      }
+    : {
+        host: process.env.DB_HOST || '127.0.0.1',
+        port: parseInt(process.env.DB_PORT, 10) || 5432,
+        database: process.env.DB_NAME || 'hostelos',
+        user: process.env.DB_USER || 'postgres',
+        password: process.env.DB_PASSWORD || ''
+      }),
+  max: isNeon ? 5 : 15,
+  idleTimeoutMillis: isNeon ? 10000 : 30000,
+  connectionTimeoutMillis: 10000
 });
 
 pool.on('error', (err) => {
@@ -22,12 +32,13 @@ async function query(text, params = []) {
 }
 
 /**
- * Executes a callback inside a PostgreSQL transaction (BEGIN / COMMIT / ROLLBACK).
+ * Executes a callback inside a PostgreSQL transaction.
  * @param {(client: import('pg').PoolClient) => Promise<T>} fn
  * @returns {Promise<T>}
  */
 async function withTransaction(fn) {
   const client = await pool.connect();
+
   try {
     await client.query('BEGIN');
     const result = await fn(client);
@@ -46,7 +57,9 @@ async function withTransaction(fn) {
 }
 
 async function testConnection() {
-  const result = await pool.query('SELECT NOW() AS now, current_database() AS database');
+  const result = await pool.query(
+    'SELECT NOW() AS now, current_database() AS database'
+  );
   return result.rows[0];
 }
 
@@ -56,4 +69,3 @@ module.exports = {
   withTransaction,
   testConnection
 };
-

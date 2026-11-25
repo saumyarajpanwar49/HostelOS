@@ -6,3 +6,9 @@
 dist/
 coverage/
 *.log
+.vercel
+.env*
+
+backend/.env.production.local
+
+backend/.env.production.local
