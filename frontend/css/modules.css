@@ -1,0 +1,251 @@
+/**
+ * HostelOS - Module-Specific Styles
+ * Rooms, Mess, Fees, Visitors, Complaints, Reports & Print
+ */
+
+/* Room Cards & Bed Grid */
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-5);
+}
+
+.room-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  transition: all var(--transition-fast);
+}
+
+.room-card:hover {
+  border-color: var(--border-color-focus);
+  box-shadow: var(--shadow-md);
+}
+
+.room-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.room-number {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-main);
+}
+
+.bed-slots-visual {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.bed-slot {
+  flex: 1;
+  min-width: 44px;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  text-align: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border: 1px dashed var(--border-color);
+}
+
+.bed-slot.occupied {
+  background-color: var(--color-danger-light);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.bed-slot.available {
+  background-color: var(--color-success-light);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+/* Mess Module */
+.mess-tabs {
+  display: flex;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: var(--space-5);
+  overflow-x: auto;
+}
+
+.mess-tab-btn {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-muted);
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mess-tab-btn:hover {
+  color: var(--text-main);
+}
+
+.mess-tab-btn.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-5);
+}
+
+.menu-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  background-color: var(--bg-surface);
+}
+
+.menu-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+}
+
+.menu-items-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.menu-item-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+  font-size: var(--font-size-xs);
+  color: var(--text-main);
+}
+
+/* Mess Attendance Matrix */
+.attendance-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.attendance-btn-toggle {
+  padding: 4px 10px;
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  background-color: var(--bg-surface);
+}
+
+.attendance-btn-toggle.present.active {
+  background-color: var(--color-success);
+  color: #fff;
+  border-color: var(--color-success);
+}
+
+.attendance-btn-toggle.absent.active {
+  background-color: var(--color-danger);
+  color: #fff;
+  border-color: var(--color-danger);
+}
+
+/* Fees Module */
+.fee-receipt {
+  padding: var(--space-6);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+}
+
+.receipt-header {
+  text-align: center;
+  border-bottom: 2px dashed var(--border-color);
+  padding-bottom: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.payment-history-item {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  margin-bottom: var(--space-2);
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+}
+
+/* Complaints Kanban / Filter Badges */
+.complaint-priority-urgent { background-color: var(--color-danger-light); color: var(--color-danger); }
+.complaint-priority-high   { background-color: #fee2e2; color: #b91c1c; }
+.complaint-priority-medium { background-color: var(--color-warning-light); color: var(--color-warning); }
+.complaint-priority-low    { background-color: var(--color-info-light); color: var(--color-info); }
+
+/* Reports Print Styles */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .app-sidebar,
+  .app-header,
+  .page-actions,
+  .filter-bar,
+  .pagination-container,
+  .btn,
+  .modal-backdrop,
+  .toast-container {
+    display: none !important;
+  }
+
+  .app-main {
+    margin-left: 0 !important;
+  }
+
+  .page-content {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .card {
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .print-only-header {
+    display: block !important;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+  }
+
+  .table {
+    border: 1px solid #ddd !important;
+  }
+
+  .table th, .table td {
+    border: 1px solid #ddd !important;
+    padding: 6px 10px !important;
+  }
+}
+
+.print-only-header {
+  display: none;
+}
+

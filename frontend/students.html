@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Students Management - HostelOS</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modules.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon">H</div>
+          <span class="brand-text">Hostel<span style="color: var(--color-primary);">OS</span></span>
+          <span class="brand-badge">PRO</span>
+        </a>
+      </div>
+
+      <div class="sidebar-nav-container">
+        <div class="nav-section-title">Core Modules</div>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="students.html" class="nav-link active">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Students</span>
+              <span class="nav-badge" data-nav-badge="students">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="rooms.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span>Rooms</span>
+              <span class="nav-badge" data-nav-badge="rooms">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="mess.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+              <span>Mess & Food</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="fees.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              <span>Fees & Billing</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="visitors.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>Visitors</span>
+              <span class="nav-badge" data-nav-badge="visitors">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="complaints.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>Complaints</span>
+              <span class="nav-badge" data-nav-badge="complaints">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="reports.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Reports</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-section-title">Administration</div>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="settings.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Backup & Config</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-snippet">
+          <div class="user-avatar">AD</div>
+          <div class="user-details">
+            <div class="user-name">Chief Warden</div>
+            <div class="user-role">Hostel Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="breadcrumb-nav">
+            <span class="breadcrumb-item"><a href="index.html">HostelOS</a></span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item active">Students</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="icon-action-btn theme-toggle-btn" title="Toggle Light / Dark Mode" aria-label="Toggle Theme">
+            <span class="theme-toggle-icon"></span>
+          </button>
+          <a href="complaints.html" class="icon-action-btn" title="Notifications" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notification-badge-dot"></span>
+          </a>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <!-- Page Title & Actions -->
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Student Management</h1>
+            <p class="page-subtitle">Manage student resident admissions, room bed allocations, and guardian contact profiles.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" id="exportStudentsCSV">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export CSV
+            </button>
+            <button class="btn btn-primary" id="addStudentBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              Admit New Student
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="card" style="padding: 16px; margin-bottom: 20px;">
+          <div class="filter-bar" style="margin-bottom: 0;">
+            <div class="filter-search">
+              <input type="text" class="form-control" id="studentSearchInput" placeholder="Search by name, roll no, email, room...">
+            </div>
+            <select class="form-control filter-select" id="studentStatusFilter">
+              <option value="all">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+              <option value="Suspended">Suspended</option>
+              <option value="Graduated">Graduated</option>
+            </select>
+            <select class="form-control filter-select" id="studentRoomFilter">
+              <option value="all">All Rooms</option>
+            </select>
+            <select class="form-control filter-select" id="studentGenderFilter">
+              <option value="all">All Genders</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+            <button class="btn btn-secondary" id="clearFiltersBtn">Clear</button>
+          </div>
+        </div>
+
+        <!-- Students Table Card -->
+        <div class="card">
+          <div class="table-responsive">
+            <table class="table" id="studentsTable">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="name">Student Name & Roll No ↕</th>
+                  <th class="sortable" data-sort="course">Course & Year ↕</th>
+                  <th class="sortable" data-sort="roomNumber">Assigned Room ↕</th>
+                  <th>Contact Info</th>
+                  <th class="sortable" data-sort="admissionDate">Admission Date ↕</th>
+                  <th class="sortable" data-sort="status">Status ↕</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="studentsEmptyState" style="display: none;">
+            <div class="empty-state-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3 class="empty-state-title">No students found</h3>
+            <p class="empty-state-desc">Try clearing your search query or filters, or admit a new student.</p>
+            <button class="btn btn-primary" onclick="openStudentFormModal()">Admit Student</button>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination-container" id="studentsPagination">
+            <div class="pagination-info" id="studentsPaginationInfo">Showing 0 to 0 of 0 students</div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 13px;">
+                <span>Show:</span>
+                <select class="page-size-select" id="studentPageSize">
+                  <option value="5">5</option>
+                  <option value="10" selected>10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+              </div>
+              <div class="pagination-controls" id="studentsPaginationControls"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add / Edit Student Modal -->
+  <div class="modal-backdrop" id="studentModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title" id="studentModalTitle">New Student Admission</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <form id="studentForm">
+        <div class="modal-body">
+          <input type="hidden" id="studentId">
+
+          <h4 style="font-size: 14px; font-weight: 700; color: var(--color-primary); margin-bottom: 12px;">1. Basic & Academic Details</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="studentRollNo">Roll / Registration No <span class="required">*</span></label>
+              <input type="text" class="form-control" id="studentRollNo" placeholder="e.g. HOS-2026-010" required>
+              <div class="invalid-feedback"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studentName">Full Name <span class="required">*</span></label>
+              <input type="text" class="form-control" id="studentName" placeholder="e.g. Arjun Kapoor" required>
+              <div class="invalid-feedback"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="studentCourse">Degree / Course</label>
+              <input type="text" class="form-control" id="studentCourse" placeholder="e.g. B.Tech Computer Science">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studentYear">Academic Year</label>
+              <select class="form-control" id="studentYear">
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+                <option value="Postgraduate">Postgraduate</option>
+              </select>
+            </div>
+          </div>
+
+          <h4 style="font-size: 14px; font-weight: 700; color: var(--color-primary); margin: 16px 0 12px 0;">2. Personal & Contact Details</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="studentGender">Gender</label>
+              <select class="form-control" id="studentGender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studentDob">Date of Birth</label>
+              <input type="date" class="form-control" id="studentDob">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studentBloodGroup">Blood Group</label>
+              <select class="form-control" id="studentBloodGroup">
+                <option value="">Select</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="studentEmail">Email Address</label>
+              <input type="email" class="form-control" id="studentEmail" placeholder="student@example.edu">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studentPhone">Mobile Number</label>
+              <input type="tel" class="form-control" id="studentPhone" placeholder="+91 98765 43210">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="studentAddress">Permanent Home Address</label>
+            <textarea class="form-control" id="studentAddress" rows="2" placeholder="Full residential street address, city, state, pincode"></textarea>
+          </div>
+
+          <h4 style="font-size: 14px; font-weight: 700; color: var(--color-primary); margin: 16px 0 12px 0;">3. Guardian & Emergency Contact</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="studentGuardianName">Guardian / Parent Name</label>
+              <input type="text" class="form-control" id="studentGuardianName" placeholder="Parent or local guardian name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studentGuardianRelation">Relationship</label>
+              <select class="form-control" id="studentGuardianRelation">
+                <option value="Father">Father</option>
+                <option value="Mother">Mother</option>
+                <option value="Guardian">Local Guardian</option>
+                <option value="Relative">Relative</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studentGuardianPhone">Guardian Phone</label>
+              <input type="tel" class="form-control" id="studentGuardianPhone" placeholder="Emergency contact number">
+            </div>
+          </div>
+
+          <h4 style="font-size: 14px; font-weight: 700; color: var(--color-primary); margin: 16px 0 12px 0;">4. Hostel Allocation</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="studentRoomId">Assign Room</label>
+              <select class="form-control" id="studentRoomId">
+                <option value="">-- No Room Assigned --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studentAdmissionDate">Admission Date <span class="required">*</span></label>
+              <input type="date" class="form-control" id="studentAdmissionDate" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="studentStatus">Status</label>
+              <select class="form-control" id="studentStatus">
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+                <option value="Suspended">Suspended</option>
+                <option value="Graduated">Graduated</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveStudentBtn">Save Student Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Student Profile Modal -->
+  <div class="modal-backdrop" id="studentProfileModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Student Resident Profile</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <div class="modal-body" id="studentProfileModalBody">
+        <!-- Rendered dynamically by viewStudentProfile() -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Login Account Modal -->
+  <div class="modal-backdrop" id="studentAccountModal">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">Student Portal Account</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <form id="studentAccountForm">
+        <div class="modal-body">
+          <input type="hidden" id="accountStudentId">
+          <p class="text-muted" style="font-size: 13px; margin-bottom: 14px;">
+            Manage portal login credentials for <strong id="accountStudentName">—</strong>.
+          </p>
+          <div class="form-group">
+            <label class="form-label" for="accountEmailInput">Registered Email <span class="required">*</span></label>
+            <input type="email" class="form-control" id="accountEmailInput" placeholder="student@example.edu" required>
+            <small class="text-muted" style="font-size: 11px;">Students verify and sign in passwordlessly via Email OTP using this address.</small>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="accountActiveSelect">Student Portal Access</label>
+            <select class="form-control" id="accountActiveSelect">
+              <option value="true">Enabled (Allowed to Sign Up / Sign In via Email OTP)</option>
+              <option value="false">Disabled (Portal Access Blocked)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/students.js"></script>
+</body>
+</html>
+

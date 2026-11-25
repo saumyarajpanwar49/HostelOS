@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backup & System Configuration - HostelOS</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modules.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon">H</div>
+          <span class="brand-text">Hostel<span style="color: var(--color-primary);">OS</span></span>
+          <span class="brand-badge">PRO</span>
+        </a>
+      </div>
+
+      <div class="sidebar-nav-container">
+        <div class="nav-section-title">Core Modules</div>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="students.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Students</span>
+              <span class="nav-badge" data-nav-badge="students">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="rooms.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span>Rooms</span>
+              <span class="nav-badge" data-nav-badge="rooms">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="mess.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+              <span>Mess & Food</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="fees.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              <span>Fees & Billing</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="visitors.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>Visitors</span>
+              <span class="nav-badge" data-nav-badge="visitors">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="complaints.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>Complaints</span>
+              <span class="nav-badge" data-nav-badge="complaints">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="reports.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Reports</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-section-title">Administration</div>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="settings.html" class="nav-link active">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Backup & Config</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-snippet">
+          <div class="user-avatar">AD</div>
+          <div class="user-details">
+            <div class="user-name">Chief Warden</div>
+            <div class="user-role">Hostel Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="breadcrumb-nav">
+            <span class="breadcrumb-item"><a href="index.html">HostelOS</a></span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item active">Backup & Data Config</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="icon-action-btn theme-toggle-btn" title="Toggle Light / Dark Mode" aria-label="Toggle Theme">
+            <span class="theme-toggle-icon"></span>
+          </button>
+          <a href="complaints.html" class="icon-action-btn" title="Notifications" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notification-badge-dot"></span>
+          </a>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <!-- Page Title -->
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Data Management & System Backup</h1>
+            <p class="page-subtitle">Export full application JSON database, restore backups with relational verification, or reset sample data.</p>
+          </div>
+        </div>
+
+        <!-- System Stats Overview -->
+        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 24px;">
+          <div class="card" style="padding: 16px;">
+            <div class="text-muted" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Students Stored</div>
+            <div style="font-size: 22px; font-weight: 800; margin-top: 4px;" id="settingTotalStudents">0</div>
+          </div>
+          <div class="card" style="padding: 16px;">
+            <div class="text-muted" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Rooms Configured</div>
+            <div style="font-size: 22px; font-weight: 800; margin-top: 4px;" id="settingTotalRooms">0</div>
+          </div>
+          <div class="card" style="padding: 16px;">
+            <div class="text-muted" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Invoices Generated</div>
+            <div style="font-size: 22px; font-weight: 800; margin-top: 4px;" id="settingTotalInvoices">0</div>
+          </div>
+          <div class="card" style="padding: 16px;">
+            <div class="text-muted" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Complaints Tracked</div>
+            <div style="font-size: 22px; font-weight: 800; margin-top: 4px;" id="settingTotalComplaints">0</div>
+          </div>
+          <div class="card" style="padding: 16px;">
+            <div class="text-muted" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Database Storage Size</div>
+            <div style="font-size: 22px; font-weight: 800; color: var(--color-primary); margin-top: 4px;" id="settingStorageUsed">0 KB</div>
+          </div>
+        </div>
+
+        <!-- Backup & Restore Operations -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+          <!-- Export JSON Backup Card -->
+          <div class="card" style="padding: 24px;">
+            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">1. Export Full System Backup</h3>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+              Download a single JSON file containing all students, room allocations, mess menus, attendance records, fees, visitors, and complaints.
+            </p>
+            <button class="btn btn-primary" id="exportBackupJsonBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Full Backup (.JSON)
+            </button>
+          </div>
+
+          <!-- Import JSON Backup Card -->
+          <div class="card" style="padding: 24px;">
+            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">2. Restore from JSON Backup</h3>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+              Select a previously exported HostelOS JSON backup. The system validates roll numbers and referential integrity before committing.
+            </p>
+            <input type="file" id="importBackupFileInput" accept=".json,application/json" style="display: none;">
+            <button class="btn btn-secondary" id="importBackupBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              Choose Backup File to Restore
+            </button>
+          </div>
+
+          <!-- Reset Sample Demo Data -->
+          <div class="card" style="padding: 24px;">
+            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--color-danger);">3. Reset to Sample Demo Data</h3>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+              Wipe custom records and reload the rich demonstration dataset with 6 students, 8 rooms, 28 menu meals, attendance matrix, and invoices.
+            </p>
+            <button class="btn btn-outline-danger" id="resetDemoDataBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <polyline points="23 20 23 14 17 14"></polyline>
+                <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path>
+              </svg>
+              Reset to Factory Demo Records
+            </button>
+          </div>
+
+          <!-- Theme & Appearance Preference -->
+          <div class="card" style="padding: 24px;">
+            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 8px;">4. Theme & Appearance</h3>
+            <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">
+              Select your preferred visual style. The theme preference is stored in your browser and automatically applied across all HostelOS modules.
+            </p>
+            <div class="form-group" style="max-width: 260px; margin-bottom: 0;">
+              <label class="form-label" for="themeSelectSetting">Interface Theme Mode</label>
+              <select class="form-control" id="themeSelectSetting">
+                <option value="light">☀️ Light Theme (Default)</option>
+                <option value="dark">🌙 Dark Theme (Pro Night Mode)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
+

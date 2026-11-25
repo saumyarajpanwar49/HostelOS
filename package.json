@@ -1,0 +1,25 @@
+{
+  "name": "hostelos",
+  "version": "2.0.0",
+  "description": "HostelOS - Full-Stack Hostel Management System (Express, PostgreSQL, HTML/CSS/JS)",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "npm --prefix backend start",
+    "dev": "npm --prefix backend run dev",
+    "db:setup": "npm --prefix backend run db:setup",
+    "seed:admin": "npm --prefix backend run seed:admin",
+    "test": "node tests/verify.js",
+    "test:backend": "npm --prefix backend test",
+    "test:all": "node tests/verify.js && npm --prefix backend test"
+  },
+  "keywords": [
+    "hostel-management-system",
+    "hostelos",
+    "postgresql",
+    "express",
+    "nodejs"
+  ],
+  "author": "HostelOS Engineering Team",
+  "license": "MIT",
+  "private": true
+}

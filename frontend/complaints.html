@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complaints & Maintenance - HostelOS</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/modules.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-icon">H</div>
+          <span class="brand-text">Hostel<span style="color: var(--color-primary);">OS</span></span>
+          <span class="brand-badge">PRO</span>
+        </a>
+      </div>
+
+      <div class="sidebar-nav-container">
+        <div class="nav-section-title">Core Modules</div>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+                <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+                <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="students.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Students</span>
+              <span class="nav-badge" data-nav-badge="students">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="rooms.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+              <span>Rooms</span>
+              <span class="nav-badge" data-nav-badge="rooms">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="mess.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+              </svg>
+              <span>Mess & Food</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="fees.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              <span>Fees & Billing</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="visitors.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>Visitors</span>
+              <span class="nav-badge" data-nav-badge="visitors">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="complaints.html" class="nav-link active">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>Complaints</span>
+              <span class="nav-badge" data-nav-badge="complaints">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="reports.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+              <span>Reports</span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="nav-section-title">Administration</div>
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="settings.html" class="nav-link">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Backup & Config</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-snippet">
+          <div class="user-avatar">AD</div>
+          <div class="user-details">
+            <div class="user-name">Chief Warden</div>
+            <div class="user-role">Hostel Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="sidebar-toggle-btn" aria-label="Toggle Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="breadcrumb-nav">
+            <span class="breadcrumb-item"><a href="index.html">HostelOS</a></span>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-item active">Complaints</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button class="icon-action-btn theme-toggle-btn" title="Toggle Light / Dark Mode" aria-label="Toggle Theme">
+            <span class="theme-toggle-icon"></span>
+          </button>
+          <a href="complaints.html" class="icon-action-btn" title="Notifications" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notification-badge-dot"></span>
+          </a>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <!-- Page Title & Actions -->
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1>Complaints & Maintenance Management</h1>
+            <p class="page-subtitle">Track resident grievances, maintenance requests, staff assignments, and resolution notes.</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-secondary" id="exportComplaintsCSV">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export CSV
+            </button>
+            <button class="btn btn-primary" id="newComplaintBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              File New Complaint
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 20px;">
+          <div class="card" style="padding: 16px;">
+            <div class="text-muted" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Total Complaints</div>
+            <div style="font-size: 24px; font-weight: 800; margin-top: 4px;" id="complaintSummaryTotal">0</div>
+          </div>
+          <div class="card" style="padding: 16px;">
+            <div class="text-muted" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Pending Review</div>
+            <div style="font-size: 24px; font-weight: 800; color: var(--color-danger); margin-top: 4px;" id="complaintSummaryPending">0</div>
+          </div>
+          <div class="card" style="padding: 16px;">
+            <div class="text-muted" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">In Progress Action</div>
+            <div style="font-size: 24px; font-weight: 800; color: var(--color-warning); margin-top: 4px;" id="complaintSummaryInProgress">0</div>
+          </div>
+          <div class="card" style="padding: 16px;">
+            <div class="text-muted" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Resolved Issues</div>
+            <div style="font-size: 24px; font-weight: 800; color: var(--color-success); margin-top: 4px;" id="complaintSummaryResolved">0</div>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="card" style="padding: 16px; margin-bottom: 20px;">
+          <div class="filter-bar" style="margin-bottom: 0;">
+            <div class="filter-search">
+              <input type="text" class="form-control" id="complaintSearchInput" placeholder="Search ticket #, title, student...">
+            </div>
+            <select class="form-control filter-select" id="complaintStatusFilter">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Resolved">Resolved</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <select class="form-control filter-select" id="complaintPriorityFilter">
+              <option value="all">All Priorities</option>
+              <option value="Urgent">Urgent</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <select class="form-control filter-select" id="complaintCategoryFilter">
+              <option value="all">All Categories</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Plumbing">Plumbing</option>
+              <option value="Internet / Wi-Fi">Internet / Wi-Fi</option>
+              <option value="Cleanliness">Cleanliness</option>
+              <option value="Food / Mess">Food / Mess</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Noise">Noise</option>
+            </select>
+            <button class="btn btn-secondary" id="clearComplaintFiltersBtn">Clear Filters</button>
+          </div>
+        </div>
+
+        <!-- Complaints Table Card -->
+        <div class="card">
+          <div class="table-responsive">
+            <table class="table" id="complaintsTable">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="ticketNo">Ticket No ↕</th>
+                  <th class="sortable" data-sort="title">Complaint Title & Category ↕</th>
+                  <th class="sortable" data-sort="studentName">Student Info ↕</th>
+                  <th class="sortable" data-sort="priority">Priority ↕</th>
+                  <th class="sortable" data-sort="status">Status ↕</th>
+                  <th>Assigned Staff</th>
+                  <th class="sortable" data-sort="createdAt">Reported Date ↕</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="complaintsTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="complaintsEmptyState" style="display: none;">
+            <div class="empty-state-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              </svg>
+            </div>
+            <h3 class="empty-state-title">No complaints found</h3>
+            <p class="empty-state-desc">Try clearing filters or register a new maintenance ticket.</p>
+            <button class="btn btn-primary" onclick="openComplaintModal()">File Complaint</button>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination-container" id="complaintsPagination">
+            <div class="pagination-info" id="complaintsPaginationInfo">Showing 0 to 0 of 0 complaints</div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 13px;">
+                <span>Show:</span>
+                <select class="page-size-select" id="complaintPageSize">
+                  <option value="5">5</option>
+                  <option value="10" selected>10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                </select>
+              </div>
+              <div class="pagination-controls" id="complaintsPaginationControls"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- File / Edit Complaint Modal -->
+  <div class="modal-backdrop" id="complaintModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="complaintModalTitle">Submit New Complaint</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <form id="complaintForm">
+        <div class="modal-body">
+          <input type="hidden" id="complaintId">
+
+          <div class="form-group">
+            <label class="form-label" for="complaintStudentId">Complaining Resident <span class="required">*</span></label>
+            <select class="form-control" id="complaintStudentId" required></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="complaintCategorySelect">Category</label>
+              <select class="form-control" id="complaintCategorySelect">
+                <option value="Electrical">Electrical (Fan, Light, Switch)</option>
+                <option value="Plumbing">Plumbing (Tap, Drainage, Flush)</option>
+                <option value="Internet / Wi-Fi">Internet / Wi-Fi</option>
+                <option value="Cleanliness">Cleanliness & Hygiene</option>
+                <option value="Food / Mess">Food & Mess Quality</option>
+                <option value="Furniture">Furniture & Bedding</option>
+                <option value="Other">Other / General</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="complaintPrioritySelect">Priority Level</label>
+              <select class="form-control" id="complaintPrioritySelect">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+                <option value="Urgent">Urgent (Emergency)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="complaintTitleInput">Subject / Problem Title <span class="required">*</span></label>
+            <input type="text" class="form-control" id="complaintTitleInput" placeholder="e.g. Washroom tap leaking constantly" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="complaintDescInput">Detailed Description <span class="required">*</span></label>
+            <textarea class="form-control" id="complaintDescInput" rows="3" placeholder="Provide complete specifics, location in room, since when it has been an issue" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="complaintAssignedInput">Assign Maintenance Staff (Optional)</label>
+            <input type="text" class="form-control" id="complaintAssignedInput" placeholder="e.g. Ramesh (Plumber) or Unassigned">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveComplaintSubmitBtn">Submit Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Update Complaint Status Modal -->
+  <div class="modal-backdrop" id="updateStatusModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Update Complaint Ticket Status</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <form id="updateComplaintStatusForm">
+        <div class="modal-body">
+          <input type="hidden" id="updateStatusComplaintId">
+
+          <div class="card" style="padding: 12px; margin-bottom: 16px; background-color: var(--bg-subtle);">
+            <div style="font-size: 13px;"><strong>Ticket:</strong> <span id="updateStatusTicketNo">—</span></div>
+            <div style="font-size: 13px; margin-top: 4px;"><strong>Subject:</strong> <span id="updateStatusTitle">—</span></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="updateStatusSelect">New Status</label>
+            <select class="form-control" id="updateStatusSelect">
+              <option value="Pending">Pending (Under Review)</option>
+              <option value="In Progress">In Progress (Staff Dispatched)</option>
+              <option value="Resolved">Resolved (Work Completed)</option>
+              <option value="Rejected">Rejected (Not Feasible / Invalid)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="updateStatusAssigned">Assigned Technician / Staff</label>
+            <input type="text" class="form-control" id="updateStatusAssigned" placeholder="Staff member name">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="updateStatusNotes">Resolution / Progress Notes</label>
+            <textarea class="form-control" id="updateStatusNotes" rows="3" placeholder="Describe work done, parts replaced, or justification"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Complaint Details Modal -->
+  <div class="modal-backdrop" id="complaintDetailsModal">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Complaint Ticket Details</h3>
+        <button class="modal-close" data-dismiss="modal">&times;</button>
+      </div>
+      <div class="modal-body" id="complaintDetailsModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/complaints.js"></script>
+</body>
+</html>

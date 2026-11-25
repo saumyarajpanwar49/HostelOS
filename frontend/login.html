@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - HostelOS</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(135deg, var(--bg-app) 0%, var(--color-primary-light) 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 480px;
+      padding: 32px;
+    }
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+    .login-brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+    }
+    .role-tab-btn {
+      padding: 9px 8px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-align: center;
+    }
+    .role-tab-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--color-primary);
+      box-shadow: var(--shadow-xs);
+    }
+    .auth-alert-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: var(--font-size-sm);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .auth-alert-box.error {
+      background-color: var(--color-danger-light);
+      color: var(--color-danger);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .auth-alert-box.success {
+      background-color: var(--color-success-light);
+      color: var(--color-success);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .auth-alert-box.info {
+      background-color: var(--color-info-light);
+      color: var(--color-info);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+    .otp-code-input {
+      font-family: var(--font-family-mono);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 8px;
+      text-align: center;
+      padding: 12px;
+    }
+    .otp-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .otp-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 480px) {
+      .login-card { padding: 22px; }
+      .role-tabs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card login-card">
+    <div class="login-brand">
+      <div class="login-brand-icon">H</div>
+      <div>
+        <div style="font-size: 22px; font-weight: 800; color: var(--text-main);">
+          Hostel<span style="color: var(--color-primary);">OS</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted);">Hostel Management Portal</div>
+      </div>
+    </div>
+
+    <div class="role-tabs" role="tablist">
+      <button type="button" class="role-tab-btn active" id="tabAdminLogin" data-mode="admin">Admin Login</button>
+      <button type="button" class="role-tab-btn" id="tabStudentLogin" data-mode="student-login">Student Login</button>
+      <button type="button" class="role-tab-btn" id="tabStudentSignup" data-mode="student-signup">Student Sign Up</button>
+    </div>
+
+    <div class="auth-alert-box" id="authAlertBox" role="alert"></div>
+
+    <!-- 1. Admin Password Login Form (Unchanged) -->
+    <form id="adminLoginForm" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="adminEmail">Administrator Email <span class="required">*</span></label>
+        <input type="email" class="form-control" id="adminEmail" autocomplete="email" placeholder="admin@hostelos.edu" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="adminPassword">Password <span class="required">*</span></label>
+        <input type="password" class="form-control" id="adminPassword" autocomplete="current-password" placeholder="Enter your password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="adminSubmitBtn" style="width: 100%; padding: 10px 16px; font-size: 15px;">
+        Sign In as Administrator
+      </button>
+    </form>
+
+    <!-- 2. Passwordless Student Login Step 1 -->
+    <form id="studentLoginRequestForm" style="display: none;" novalidate>
+      <p class="text-muted" style="font-size: 13px; margin-bottom: 14px;">
+        Enter your registered email address or Roll Number. We will send a one-time 6-digit login code to your email.
+      </p>
+      <div class="form-group">
+        <label class="form-label" for="studentLoginIdentifier">Registered Email or Roll Number <span class="required">*</span></label>
+        <input type="text" class="form-control" id="studentLoginIdentifier" autocomplete="username" placeholder="e.g. aarav.sharma@example.edu or HOS-2026-001" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="studentLoginReqBtn" style="width: 100%; padding: 10px 16px; font-size: 15px;">
+        Send Login OTP
+      </button>
+      <div style="margin-top: 12px; text-align: center; font-size: 12px; color: var(--text-muted);">
+        First time here? <a href="#" id="switchToSignupLink" style="color: var(--color-primary); font-weight: 600;">Activate your Student account</a>
+      </div>
+    </form>
+
+    <!-- 3. Passwordless Student Sign Up Step 1 -->
+    <form id="studentSignupRequestForm" style="display: none;" novalidate>
+      <p class="text-muted" style="font-size: 13px; margin-bottom: 14px;">
+        Verify your hostel student record using your Roll Number and the email address registered with the Warden's office.
+      </p>
+      <div class="form-group">
+        <label class="form-label" for="signupRollNo">Roll / Registration Number <span class="required">*</span></label>
+        <input type="text" class="form-control" id="signupRollNo" placeholder="e.g. HOS-2026-001" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="signupEmail">Registered Email Address <span class="required">*</span></label>
+        <input type="email" class="form-control" id="signupEmail" autocomplete="email" placeholder="student@example.edu" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="studentSignupReqBtn" style="width: 100%; padding: 10px 16px; font-size: 15px;">
+        Verify Record & Send Email OTP
+      </button>
+      <div style="margin-top: 12px; text-align: center; font-size: 12px; color: var(--text-muted);">
+        Already verified? <a href="#" id="switchToStudentLoginLink" style="color: var(--color-primary); font-weight: 600;">Sign in with Email OTP</a>
+      </div>
+    </form>
+
+    <!-- 4. Shared OTP Verification Screen (Used for both Student Login & Student Sign Up) -->
+    <form id="otpVerifyForm" style="display: none;" novalidate>
+      <div class="card" style="padding: 12px 14px; margin-bottom: 16px; background-color: var(--bg-subtle);">
+        <div style="font-size: 12px; color: var(--text-muted);" id="otpContextTitle">Email verification code sent</div>
+        <div style="font-size: 13px; font-weight: 600; color: var(--text-main); margin-top: 2px;" id="otpTargetDisplay">—</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="otpCodeInput">Enter 6-Digit Email OTP <span class="required">*</span></label>
+        <input type="text" class="form-control otp-code-input" id="otpCodeInput" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" required>
+      </div>
+
+      <div class="otp-meta-row">
+        <span id="otpExpiryCountdown">Expires in 05:00</span>
+        <span id="otpAttemptsHint">Max 5 attempts</span>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="otpVerifySubmitBtn" style="width: 100%; padding: 10px 16px; font-size: 15px;">
+        Verify OTP & Continue
+      </button>
+
+      <div class="otp-actions-row">
+        <button type="button" class="btn btn-secondary btn-sm" id="otpBackBtn">&larr; Back</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="otpResendBtn" disabled>Resend OTP (60s)</button>
+      </div>
+    </form>
+
+    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+      <span class="text-muted" id="loginPortalHint" style="font-size: 12px;">Restricted to Hostel Administration</span>
+      <button type="button" class="btn btn-secondary btn-sm theme-toggle-btn" title="Toggle Theme">
+        <span class="theme-toggle-icon"></span>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
